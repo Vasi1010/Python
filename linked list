@@ -1,27 +1,68 @@
+"""
+Implementation of a singly linked list.
+
+For more information on the concept, see:
+https://en.wikipedia.org/wiki/Linked_list
+"""
+
+from typing import Any, Optional
+
+
 class Node:
     """
     A single node in a linked list.
     """
-    def __init__(self, data):
-        self.data = data  # The data stored in the node
-        self.next = None  # The reference to the next node, initially None
+    def __init__(self, data: Any) -> None:
+        """
+        Initializes a node with data and a 'next' pointer.
+        """
+        self.data: Any = data
+        self.next: Optional[Node] = None
+
 
 class LinkedList:
     """
-    The main class for the linked list.
+    The main class for the linked list, managing all nodes.
+
+    >>> ll = LinkedList()
+    >>> ll.display()
+    List is empty.
+    >>> ll.append(10)
+    >>> ll.append(20)
+    >>> ll.append(30)
+    >>> ll.display()
+    10 -> 20 -> 30 -> None
+    >>> ll.prepend(5)
+    >>> ll.display()
+    5 -> 10 -> 20 -> 30 -> None
+    >>> ll.delete(20)  # Delete a node in the middle
+    >>> ll.display()
+    5 -> 10 -> 30 -> None
+    >>> ll.delete(5)   # Delete the head
+    >>> ll.display()
+    10 -> 30 -> None
+    >>> ll.delete(30)  # Delete the tail
+    >>> ll.display()
+    10 -> None
+    >>> ll.delete(10)  # Delete the last item
+    >>> ll.display()
+    List is empty.
+    >>> ll.delete(99)  # Try to delete a non-existent item
+    Error: Data '99' not found in the list.
     """
-    def __init__(self):
+
+    def __init__(self) -> None:
         """
         Initializes an empty linked list.
         """
-        self.head = None  # The head (start) of the list
+        self.head: Optional[Node] = None
 
-    def append(self, data):
+    def append(self, data: Any) -> None:
         """
         Adds a new node with the given data to the end of the list.
         """
         new_node = Node(data)
-        
+
         # If the list is empty, the new node becomes the head
         if self.head is None:
             self.head = new_node
@@ -31,23 +72,23 @@ class LinkedList:
         current = self.head
         while current.next:
             current = current.next
-        
+
         # Set the last node's 'next' to the new node
         current.next = new_node
 
-    def prepend(self, data):
+    def prepend(self, data: Any) -> None:
         """
         Adds a new node with the given data to the beginning of the list.
         """
         new_node = Node(data)
-        
+
         # Point the new node's 'next' to the current head
         new_node.next = self.head
-        
+
         # Update the list's head to be the new node
         self.head = new_node
 
-    def delete(self, data):
+    def delete(self, data: Any) -> None:
         """
         Deletes the first node found with the matching data.
         """
@@ -68,60 +109,29 @@ class LinkedList:
                 current.next = current.next.next
                 return
             current = current.next
-            
+
         # If the loop finishes, the data was not found
         print(f"Error: Data '{data}' not found in the list.")
 
-    def display(self):
+    def display(self) -> None:
         """
-        Prints the contents of the linked list.
+        Prints the contents of the linked list in a readable format.
         """
         nodes = []
         current = self.head
-        
+
         while current:
             nodes.append(str(current.data))
             current = current.next
-            
+
         if not nodes:
             print("List is empty.")
             return
-            
+
         print(" -> ".join(nodes) + " -> None")
 
 
-# --- Main program to demonstrate the Linked List ---
 if __name__ == "__main__":
-    
-    ll = LinkedList()
-
-    # Append items
-    print("Appending 10, 20, 30...")
-    ll.append(10)
-    ll.append(20)
-    ll.append(30)
-    ll.display()  # Output: 10 -> 20 -> 30 -> None
-    
-    print("\nPrepending 5...")
-    ll.prepend(5)
-    ll.display()  # Output: 5 -> 10 -> 20 -> 30 -> None
-    
-    print("\nDeleting 20 (middle)...")
-    ll.delete(20)
-    ll.display()  # Output: 5 -> 10 -> 30 -> None
-    
-    print("\nDeleting 5 (head)...")
-    ll.delete(5)
-    ll.display()  # Output: 10 -> 30 -> None
-    
-    print("\nDeleting 30 (tail)...")
-    ll.delete(30)
-    ll.display()  # Output: 10 -> None
-    
-    print("\nDeleting 99 (not in list)...")
-    ll.delete(99)   # Output: Error: Data '99' not found...
-    ll.display()  # Output: 10 -> None
-    
-    print("\nDeleting 10 (last item)...")
-    ll.delete(10)
-    ll.display()  # Output: List is empty.
+    import doctest
+    # Run the doctests embedded in the class docstring
+    doctest.testmod()
