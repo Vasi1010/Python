@@ -1,0 +1,127 @@
+class Node:
+    """
+    A single node in a linked list.
+    """
+    def __init__(self, data):
+        self.data = data  # The data stored in the node
+        self.next = None  # The reference to the next node, initially None
+
+class LinkedList:
+    """
+    The main class for the linked list.
+    """
+    def __init__(self):
+        """
+        Initializes an empty linked list.
+        """
+        self.head = None  # The head (start) of the list
+
+    def append(self, data):
+        """
+        Adds a new node with the given data to the end of the list.
+        """
+        new_node = Node(data)
+        
+        # If the list is empty, the new node becomes the head
+        if self.head is None:
+            self.head = new_node
+            return
+
+        # Otherwise, traverse to the last node
+        current = self.head
+        while current.next:
+            current = current.next
+        
+        # Set the last node's 'next' to the new node
+        current.next = new_node
+
+    def prepend(self, data):
+        """
+        Adds a new node with the given data to the beginning of the list.
+        """
+        new_node = Node(data)
+        
+        # Point the new node's 'next' to the current head
+        new_node.next = self.head
+        
+        # Update the list's head to be the new node
+        self.head = new_node
+
+    def delete(self, data):
+        """
+        Deletes the first node found with the matching data.
+        """
+        if self.head is None:
+            print("Error: List is empty.")
+            return
+
+        # Case 1: The node to delete is the head
+        if self.head.data == data:
+            self.head = self.head.next
+            return
+
+        # Case 2: The node is somewhere else in the list
+        current = self.head
+        while current.next:
+            if current.next.data == data:
+                # Found the node. Skip over it.
+                current.next = current.next.next
+                return
+            current = current.next
+            
+        # If the loop finishes, the data was not found
+        print(f"Error: Data '{data}' not found in the list.")
+
+    def display(self):
+        """
+        Prints the contents of the linked list.
+        """
+        nodes = []
+        current = self.head
+        
+        while current:
+            nodes.append(str(current.data))
+            current = current.next
+            
+        if not nodes:
+            print("List is empty.")
+            return
+            
+        print(" -> ".join(nodes) + " -> None")
+
+
+# --- Main program to demonstrate the Linked List ---
+if __name__ == "__main__":
+    
+    ll = LinkedList()
+
+    # Append items
+    print("Appending 10, 20, 30...")
+    ll.append(10)
+    ll.append(20)
+    ll.append(30)
+    ll.display()  # Output: 10 -> 20 -> 30 -> None
+    
+    print("\nPrepending 5...")
+    ll.prepend(5)
+    ll.display()  # Output: 5 -> 10 -> 20 -> 30 -> None
+    
+    print("\nDeleting 20 (middle)...")
+    ll.delete(20)
+    ll.display()  # Output: 5 -> 10 -> 30 -> None
+    
+    print("\nDeleting 5 (head)...")
+    ll.delete(5)
+    ll.display()  # Output: 10 -> 30 -> None
+    
+    print("\nDeleting 30 (tail)...")
+    ll.delete(30)
+    ll.display()  # Output: 10 -> None
+    
+    print("\nDeleting 99 (not in list)...")
+    ll.delete(99)   # Output: Error: Data '99' not found...
+    ll.display()  # Output: 10 -> None
+    
+    print("\nDeleting 10 (last item)...")
+    ll.delete(10)
+    ll.display()  # Output: List is empty.
